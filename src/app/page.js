@@ -68,7 +68,7 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 sm:min-h-[calc(100dvh-7rem)] sm:w-fit sm:flex-col sm:justify-evenly">
+      <div className="relative z-[1] flex flex-wrap gap-2 sm:min-h-[calc(100dvh-7rem)] sm:w-fit sm:flex-col sm:justify-evenly">
         {desktopItems.map((item) => (
           <button
             key={item.id}
@@ -88,7 +88,7 @@ export default function Home() {
               aria-hidden="true"
               className="grid size-14 place-items-center rounded-xl border-2 border-[#344b45] bg-[#f7f1e5] text-3xl shadow-[3px_3px_0_#344b45] sm:size-20 sm:text-4xl"
             >
-              {item.icon}
+              <DesktopIcon name={item.id} />
             </span>
             <span className="text-sm font-medium">{item.label}</span>
           </button>
