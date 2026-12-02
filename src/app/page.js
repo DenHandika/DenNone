@@ -50,11 +50,17 @@ export default function Home() {
   }, [activeWindow]);
 
   return (
-    <main className="min-h-screen bg-teal-100 bg-[radial-gradient(circle,#0f766e33_1px,transparent_1px)] bg-size-[20px_20px] p-8 pb-20 text-slate-800">
-      <h1 className="text-3xl font-bold">Deni’s Workspace</h1>
-      <p className="mt-2">Web and mobile projects by Deni Handika.</p>
+    <main className="relative isolate min-h-dvh bg-[#c7e4df] bg-[linear-gradient(to_right,#344b4514_1px,transparent_1px),linear-gradient(to_bottom,#344b4514_1px,transparent_1px)] bg-size-[32px_32px] p-4 pb-20 text-[#292f2d] sm:p-6 sm:pb-20">
+      <div className="pointer-events-none absolute inset-x-0 top-[45%] -z-10 -translate-y-1/2 px-4 text-center">
+        <h1 className="text-[clamp(1.75rem,8vw,7rem)] font-black tracking-tight text-[#32574d]/25">
+          Denn None
+        </h1>
+        <p className="mt-2 text-xs font-semibold tracking-widest text-[#32574d] sm:text-sm">
+          DENI HANDIKA · DIGITAL WORKSPACE
+        </p>
+      </div>
 
-      <div className="mt-8 flex flex-row flex-wrap items-start gap-2 sm:flex-col">
+      <div className="flex flex-wrap gap-2 sm:min-h-[calc(100dvh-7rem)] sm:w-fit sm:flex-col sm:justify-evenly">
         {desktopItems.map((item) => (
           <button
             key={item.id}
@@ -64,16 +70,16 @@ export default function Home() {
               setIsMinimized(false);
             }}
             aria-expanded={activeWindow === item.id && !isMinimized}
-            className={`flex w-24 cursor-pointer flex-col items-center gap-1 rounded-lg p-2 ${
+            className={`flex w-24 cursor-pointer flex-col items-center gap-2 rounded-lg border-2 p-2 sm:w-28 ${
               activeWindow === item.id
-                ? "bg-teal-300 ring-2 ring-teal-700"
-                : "hover:bg-teal-200"
+                ? "border-[#344b45] bg-[#a4c7bb]"
+                : "border-transparent hover:bg-[#b5d5ca]"
             }`}
           >
             <span className="text-5xl" aria-hidden="true">
               {item.icon}
             </span>
-            <span className="text-sm font-medium">{item.label}</span>
+            <span className="grid size-14 place-items-center rounded-xl border-2 border-[#344b45] bg-[#f7f1e5] text-3xl shadow-[3px_3px_0_#344b45] sm:size-20 sm:text-4xl">{item.label}</span>
           </button>
         ))}
       </div>
@@ -153,7 +159,7 @@ export default function Home() {
         </div>
       )}
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 flex h-14 items-center gap-3 border-t-2 border-slate-800 bg-teal-200 px-4">
+      <footer className="fixed inset-x-0 bottom-0 z-20 flex h-14 items-center gap-3 border-t-[3px] border-[#344b45] bg-[#91ada4] px-4 text-[#252d29]">
         <span className="font-bold">Deni’s Workspace</span>
 
         <span aria-hidden="true" className="h-5 w-px bg-teal-700" />

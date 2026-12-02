@@ -33,7 +33,7 @@ export default function AppWindow({
   return (
     <section
       aria-label={title}
-      className="fixed z-10 max-h-[80dvh] w-11/12 max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border-2 border-slate-800 bg-white shadow-xl"
+      className="fixed z-10 max-h-[80dvh] w-11/12 max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border-2 border-[#344b45] bg-[#f7f1e5] shadow-[6px_6px_0_#344b45]"
       style={{
         left: `calc(50% + ${offset.x}px)`,
         top: `calc(50% + ${offset.y}px)`,
