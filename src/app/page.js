@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import TaskbarClock from "../components/TaskbarClock";
 import AppWindow from "../components/AppWindow";
+import DesktopIcon from "../components/DesktopIcon";
 
 const projects = [
   {
@@ -51,6 +52,13 @@ export default function Home() {
 
   return (
     <main className="relative isolate min-h-dvh bg-[#c7e4df] bg-[linear-gradient(to_right,#344b4514_1px,transparent_1px),linear-gradient(to_bottom,#344b4514_1px,transparent_1px)] bg-size-[32px_32px] p-4 pb-20 text-[#292f2d] sm:p-6 sm:pb-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40 overflow-hidden sm:h-56"
+      >
+        <div className="absolute -left-12 top-9 h-12 w-64 rounded-full bg-[#f7f1e5]/70 before:absolute before:-top-8 before:left-10 before:size-20 before:rounded-full before:bg-[#f7f1e5] before:content-[''] after:absolute after:-top-4 after:left-24 after:size-16 after:rounded-full after:bg-[#f7f1e5] after:content-['']" />
+        <div className="absolute -right-10 top-16 h-12 w-60 rounded-full bg-[#f7f1e5]/60 before:absolute before:-top-7 before:left-12 before:size-16 before:rounded-full before:bg-[#f7f1e5] before:content-[''] after:absolute after:-top-11 after:left-24 after:size-24 after:rounded-full after:bg-[#f7f1e5] after:content-['']" />
+      </div>
       <div className="pointer-events-none absolute inset-x-0 top-[45%] -z-10 -translate-y-1/2 px-4 text-center">
         <h1 className="text-[clamp(1.75rem,8vw,7rem)] font-black tracking-tight text-[#32574d]/25">
           Denn None
@@ -76,10 +84,13 @@ export default function Home() {
                 : "border-transparent hover:bg-[#b5d5ca]"
             }`}
           >
-            <span className="text-5xl" aria-hidden="true">
+            <span
+              aria-hidden="true"
+              className="grid size-14 place-items-center rounded-xl border-2 border-[#344b45] bg-[#f7f1e5] text-3xl shadow-[3px_3px_0_#344b45] sm:size-20 sm:text-4xl"
+            >
               {item.icon}
             </span>
-            <span className="grid size-14 place-items-center rounded-xl border-2 border-[#344b45] bg-[#f7f1e5] text-3xl shadow-[3px_3px_0_#344b45] sm:size-20 sm:text-4xl">{item.label}</span>
+            <span className="text-sm font-medium">{item.label}</span>
           </button>
         ))}
       </div>
